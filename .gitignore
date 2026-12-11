@@ -10,3 +10,6 @@ __pycache__/
 *.db
 data/
 logs/
+
+# personal study notes (kept on this Mac only)
+VIVA_GUIDE.md
