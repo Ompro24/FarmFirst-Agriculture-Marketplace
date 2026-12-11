@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.23, pytest-8.4.2, pluggy-1.6.0 -- /Users/om/Library/Application Support/Claude/scratch-workspaces/0d22bf8b-9a29-47ef-95ad-fdcbcfbab514/e439834b-1b11-4d9c-bb08-36915b6d6185/scratch-2026-12-09-21d03b/farmfirst/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/om/Library/Application Support/Claude/scratch-workspaces/0d22bf8b-9a29-47ef-95ad-fdcbcfbab514/e439834b-1b11-4d9c-bb08-36915b6d6185/scratch-2026-12-09-21d03b/farmfirst
+plugins: Faker-37.12.0
+collecting ... collected 17 items
+
+tests/test_database.py::test_foreign_keys_are_on PASSED                  [  5%]
+tests/test_database.py::test_add_and_get_farmer PASSED                   [ 11%]
+tests/test_database.py::test_update_farmer PASSED                        [ 17%]
+tests/test_database.py::test_duplicate_phone_is_rejected PASSED          [ 23%]
+tests/test_database.py::test_invalid_buyer_type_is_rejected PASSED       [ 29%]
+tests/test_database.py::test_negative_quantity_is_rejected PASSED        [ 35%]
+tests/test_database.py::test_sale_for_unknown_farmer_is_rejected PASSED  [ 41%]
+tests/test_database.py::test_unknown_crop_raises_value_error PASSED      [ 47%]
+tests/test_database.py::test_delete_farmer_with_sales_is_blocked_and_rolled_back PASSED [ 52%]
+tests/test_database.py::test_record_payment PASSED                       [ 58%]
+tests/test_pipeline.py::test_crop_names_are_standardised PASSED          [ 64%]
+tests/test_pipeline.py::test_mixed_date_formats_are_parsed PASSED        [ 70%]
+tests/test_pipeline.py::test_cleaning_rules PASSED                       [ 76%]
+tests/test_pipeline.py::test_etl_load_twice_creates_no_duplicates PASSED [ 82%]
+tests/test_pipeline.py::test_weekly_export_writes_csv PASSED             [ 88%]
+tests/test_pipeline.py::test_view_matches_pandas PASSED                  [ 94%]
+tests/test_pipeline.py::test_index_changes_query_plan PASSED             [100%]
+
+============================== 17 passed in 0.24s ==============================

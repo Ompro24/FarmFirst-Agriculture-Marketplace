@@ -1,0 +1,7 @@
+ETL done. New rows added per table:
+  farmers  0
+  buyers   0
+  crops    0
+  mandis   0
+  weather  0
+  sales    0

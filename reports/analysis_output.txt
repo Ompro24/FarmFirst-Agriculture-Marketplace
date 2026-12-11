@@ -1,0 +1,72 @@
+
+1) JOIN: top crop + mandi combinations by value
+  crop_name      mandi_name  num_sales  total_value
+Pomegranate Pimpalgaon APMC        406   12346891.0
+Pomegranate     Nashik APMC        418   11872842.0
+Pomegranate      Yeola APMC        408   11673182.0
+Pomegranate     Niphad APMC        412   11453492.0
+Pomegranate     Sinnar APMC        397   10995941.0
+Pomegranate  Lasalgaon APMC        390   10582277.0
+     Grapes      Yeola APMC        418    9866859.0
+     Grapes     Nashik APMC        397    9100018.0
+     Grapes Pimpalgaon APMC        427    9073112.0
+     Grapes     Niphad APMC        402    8895394.0
+
+2) CTE + RANK(): top 3 buyers per buyer type
+buyer_type                   name  total_value  rank_in_type
+  Exporter              Nadig PLC    4806437.0             1
+  Exporter               Sura Ltd    3817851.0             2
+  Exporter     Dara-Bhattacharyya    3455457.0             3
+  Retailer        Khalsa and Sons    4124130.0             1
+  Retailer             Samra-Seth    3928113.0             2
+  Retailer               Jha-Bedi    3916773.0             3
+    Trader Shroff, Rajan and Bedi    4518799.0             1
+    Trader            Dave-Parikh    4493593.0             2
+    Trader            Bala-Sarraf    4475106.0             3
+
+3) Window SUM(): monthly running total
+  month  month_value  running_total
+2026-09   71983578.0     71983578.0
+2026-10   73123135.0    145106713.0
+2026-11   71594031.0    216700744.0
+
+4) VIEW v_buyer_reliability: regular buyers, most reliable first
+ buyer_id                      name buyer_type  purchases  active_months  total_value  paid_on_time  paid_late  unpaid  on_time_pct regularity reliability
+      123             Chowdhury-Ray     Trader        296              3   4318390.50           288          7       1         97.3    Regular    Reliable
+       61              Barman Group     Trader        279              3   4241304.00           269          7       3         96.4    Regular    Reliable
+       48 Taneja, Sarna and Shanker     Trader        218              3   2654004.00           210          7       1         96.3    Regular    Reliable
+       41                Samra-Seth   Retailer        261              3   3928112.50           251          8       2         96.2    Regular    Reliable
+      147          Bhavsar and Sons   Exporter        140              3   2024630.50           134          3       3         95.7    Regular    Reliable
+       59                Date Group   Retailer        243              3   3834118.25           232          9       2         95.5    Regular    Reliable
+       38                Char-Nagar   Exporter        172              3   2658003.00           162          6       4         94.2    Regular    Reliable
+       82     Raju, Konda and Golla   Exporter        239              3   2915157.00           225          8       6         94.1    Regular    Reliable
+       79        Dara-Bhattacharyya   Exporter        221              3   3455457.00           208         13       0         94.1    Regular    Reliable
+       86              Dua and Sons     Trader        160              3   2722200.50           150          8       2         93.8    Regular    Reliable
+
+Buyers by regularity x reliability:
+reliability  Average  Reliable  Risky
+regularity                           
+Occasional        30        38     27
+Regular           17        26     12
+
+5) Pandas cross-check matches SQL view: True
+
+6) Rainfall vs price (rainy day = rain >= 2.5 mm)
+  crop_name  day_type  avg_price  num_sales
+     Grapes   Dry day      60.26       2097
+     Grapes Rainy day      59.25        316
+      Onion   Dry day      17.97       2184
+      Onion Rainy day      18.06        360
+Pomegranate   Dry day      79.97       2093
+Pomegranate Rainy day      79.16        338
+    Soybean   Dry day      45.11       2223
+    Soybean Rainy day      44.96        318
+     Tomato   Dry day      14.99       2138
+     Tomato Rainy day      14.93        317
+      Wheat   Dry day      25.98       2114
+      Wheat Rainy day      26.11        332
+Correlation (daily rain vs daily avg price): -0.068
+
+7) EXPLAIN QUERY PLAN for: SELECT * FROM sales WHERE buyer_id = 7 AND sale_date >= '2026-10-01'
+   BEFORE index: ['SCAN sales']
+   AFTER  index: ['SEARCH sales USING INDEX idx_sales_buyer_date (buyer_id=? AND sale_date>?)']
