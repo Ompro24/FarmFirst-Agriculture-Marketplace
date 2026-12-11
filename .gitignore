@@ -1,0 +1,12 @@
+# secrets and local settings
+.env
+
+# virtual environment and caches
+venv/
+__pycache__/
+.pytest_cache/
+
+# generated files (rebuild with seed.py + etl.py)
+*.db
+data/
+logs/
